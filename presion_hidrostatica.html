@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Presión Hidrostática</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.teoria{ background:#1565C0; }      /* Azul */
+.ecuacion{ background:#2E7D32; }    /* Verde */
+.aplicacion{ background:#EF6C00; }  /* Naranja */
+.glosario{ background:#616161; }    /* Gris */
+
+.content{
+    display:none;
+    margin-top:15px;
+    font-size:14px;
+    text-align:left;
+}
+
+button{
+    padding:8px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+.simulador{
+    margin-top:20px;
+    padding:20px;
+    background:rgba(255,255,255,0.1);
+    border-radius:12px;
+}
+input{
+    padding:5px;
+    margin:5px;
+}
+footer{
+    margin-top:20px;
+    padding:10px;
+    font-size:12px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>INFOGRAFÍA TÉCNICA INTERACTIVA</h1>
+<h2>Sistema de Presión Hidrostática</h2>
+<p>Autor: Estudiante de Ingeniería Mecánica</p>
+
+<div class="container">
+
+<div class="card teoria" onclick="toggle(this)">
+<h3>1. Presión en un punto</h3>
+<div class="content">
+P = F / A<br>
+Fuerza normal ejercida por unidad de área.
+</div>
+</div>
+
+<div class="card teoria" onclick="toggle(this)">
+<h3>2. Variación con profundidad</h3>
+<div class="content">
+P = P₀ + ρgh<br>
+ρ: densidad<br>
+g: gravedad<br>
+h: profundidad
+</div>
+</div>
+
+<div class="card teoria" onclick="toggle(this)">
+<h3>3. Principio de Pascal</h3>
+<div class="content">
+ΔP = constante<br>
+La presión aplicada se transmite íntegramente.
+</div>
+</div>
+
+<div class="card aplicacion" onclick="toggle(this)">
+<h3>4. Sistemas hidráulicos</h3>
+<div class="content">
+F₂ = (A₂/A₁)F₁<br>
+Aplicaciones: frenos y prensas hidráulicas.
+</div>
+</div>
+
+<div class="card teoria" onclick="toggle(this)">
+<h3>5. Principio de Arquímedes</h3>
+<div class="content">
+E = ρgV<br>
+Empuje igual al peso del fluido desplazado.
+</div>
+</div>
+
+<div class="card ecuacion" onclick="toggle(this)">
+<h3>6. Ecuaciones fundamentales</h3>
+<div class="content">
+Continuidad: A₁v₁ = A₂v₂<br>
+Bernoulli: P + ½ρv² + ρgh = constante
+</div>
+</div>
+
+<div class="card aplicacion" onclick="toggle(this)">
+<h3>7. Aplicaciones industriales</h3>
+<div class="content">
+• Presas hidráulicas<br>
+• Submarinos<br>
+• Esclusas<br>
+• Sistemas hidráulicos
+</div>
+</div>
+
+<div class="card aplicacion" onclick="toggle(this)">
+<h3>8. Cálculo en presa</h3>
+<div class="content">
+ρ = 1000 kg/m³<br>
+g = 9.81 m/s²<br>
+h = 25 m<br><br>
+P = 245.25 kPa
+</div>
+</div>
+
+<div class="card glosario" onclick="toggle(this)">
+<h3>9. Glosario</h3>
+<div class="content">
+Presión: fuerza por unidad de área.<br>
+Densidad: masa por volumen.<br>
+Empuje: fuerza ascendente.<br>
+Metacentro: punto de estabilidad.
+</div>
+</div>
+
+</div>
+
+<div class="simulador">
+<h3>Simulador de Presión en una Presa</h3>
+Ingrese profundidad (m):
+<input type="number" id="prof" value="25">
+<button onclick="calcular()">Calcular</button>
+<p id="resultado"></p>
+</div>
+
+<footer>
+Aplicación Ingenieril: Diseño de presa de gravedad – análisis de fuerzas y estabilidad estructural.
+</footer>
+
+<script>
+function toggle(element){
+    let content = element.querySelector(".content");
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+function calcular(){
+    let rho = 1000;
+    let g = 9.81;
+    let h = document.getElementById("prof").value;
+    let P = rho * g * h;
+    document.getElementById("resultado").innerHTML =
+    "Presión = " + (P/1000).toFixed(2) + " kPa";
+}
+</script>
+
+</body>
+</html>
